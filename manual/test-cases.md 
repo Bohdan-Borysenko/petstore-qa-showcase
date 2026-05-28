@@ -1,0 +1,15 @@
+# Test cases for the Pet entity (Petstore)
+
+| ID | Name | Preconditions | Steps | Expected result |
+|----|----------|-------------|------|---------------------|
+| TC-01 | Creating a pet with valid data | – | 1. POST /pet with body: `{"id": 12345, "name": "Doggo", "status": "available"}` | Code 200. The response contains a `name` field with a value "Doggo", `status` "available". |
+| TC-02 | Getting a pet through an existing ID | Completed TC-01 | 1. GET /pet/12345 | Code 200. The response body contains id=12345, name="Doggo". |
+| TC-03 | Search for pets by "available" status | Completed TC-01 (or another pet with available status) | 1. GET /pet/findByStatus?status=available | Code 200. A non-empty array is returned, each element contains `status: "available"`. |
+| TC-04 | Updating a pet's name | Completed TC-01 | 1. PUT /pet with body, where id=12345, name="UpdatedName", status="available". 2. GET /pet/12345 | Code 200 to PUT. After GET we get name="UpdatedName". |
+| TC-05 | Removing a pet | Completed TC-01 | 1. DELETE /pet/12345. 2. GET /pet/12345 | Code 200 on DELETE. On GET we get 404. |
+| TC-06 | Create a pet without a name (negative) | – | 1. POST /pet with body `{"id": 55555, "status": "available"}` (without field `name`). | According to the documentation, the code is 405 Method Not Allowed. Actually returned 200 - **a bug has been introduced #1**. |
+| TC-07 | Create a pet with an empty body (negative) | – | 1. POST /pet with body JSON `{}`. | Expected 400 or 405 (server should reject request). May actually create a record. |
+| TC-08 | Creating an order with a non-existent pet | - | POST /store/order с petId=999999999 | Expected 400 or 404. Actually 200 - bug #2. | Expected 400 or 404. Actually 200 - bug #2. | 
+| TC-09 | Creating a user without a username | - | POST /user without username field | Expected 400. Actual 200 - bug #3. |
+| TC-10 | Receiving a non-existent order | - | GET /store/order/999999 | 404 Not Found. Is it actually a 200 or a 404? — Bug #4 |
+| TC-11 | Updating a non-existent user | User ghost_user_999 is missing | PUT /user/ghost_user_999 with a valid body | 404 Not Found. This can actually create bug #5. |

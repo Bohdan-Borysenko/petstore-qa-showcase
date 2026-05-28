@@ -1,0 +1,7 @@
+echo "__pycache__/
+*.pyc
+venv/
+allure-results/
+.pytest_cache/
+.vscode/
+*.log" > .gitignore

@@ -1,0 +1,31 @@
+# Test Plan for Petstore (Swagger)
+
+## 1. Test Object
+Petstore REST API: `https://petstore.swagger.io/v2`
+Specification Version: Swagger 2.0
+
+## 2. Test Objectives
+- Verify the correctness of CRUD operations with the `pet` entity.
+- Ensure that the API complies with the documented contract (response codes, JSON structure).
+- Identify validation defects and discrepancies with the documentation.
+
+## 3. Testing Types
+- Functional Testing (positive scenarios)
+- Negative Testing (invalid data, missing required fields)
+- Contract Testing (checking response codes and body format)
+- Regression Testing (after bug fixes)
+
+## 4. Test Environment
+- Manual Testing Tool: Swagger UI (`petstore.swagger.io`)
+- Automation Tool: Python 3.12 + requests + pytest
+- CI/CD: GitHub Actions
+- Data: Test IDs (12345, 99999, 88888, 55555)
+
+## 5. Test Start and End Criteria
+- **Start:** Test cases are ready, the environment is available.
+- **End:** All planned cases are completed, bugs are reported, critical defects are fixed, or a decision has been made that they are known.
+
+## 6. Risks
+- The public testbed may be overloaded or unavailable.
+- Test data may conflict with other users' actions.
+- Documentation may not reflect the current API behavior.
