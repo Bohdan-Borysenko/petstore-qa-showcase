@@ -19,8 +19,8 @@ Includes manual testing and automation in Python.
 
 ## Manual Testing
 
-- [Test Plan](manual/test-plan.md)
-- [Test Cases](manual/test-cases.md)
+- [Test Plan]([manual/test-plan.md](https://github.com/Bohdan-Borysenko/petstore-qa-showcase/blob/main/manual/test-plan.md%20))
+- [Test Cases]([manual/test-cases.md](https://github.com/Bohdan-Borysenko/petstore-qa-showcase/blob/main/manual/test-cases.md%20))
 - [Find Bugs](https://github.com/your-login/petstore-qa-showcase/issues?q=label%3Abug)
 
 **What was checked:**
